@@ -11,3 +11,22 @@ The input is an array of `{id, input: {old, new}}`; the output is an array of
 patch strings in the same order. The output directory must already exist.
 
 No dependencies, build step, network access, or cross-case cache are needed.
+
+## Design
+
+The frontier uses consumed-line coordinates. On diagonal `k`, deletion reaches
+`previous[k - 1] + 1`, while insertion reaches `previous[k + 1]`.
+Candidates that step past a text's end are rejected; deletion wins equality.
+Each chosen candidate consumes the entire following equal-line run. Backtracking
+recomputes that same decision from the saved preceding row, preserving the exact
+history even when several shortest scripts exist. Complete line strings share a
+Map across both texts, so integer comparisons use exact identities, not hashes.
+
+Trace storage grows with the reached edit distance, using one integer per active
+diagonal. Above approximately 400 MB of trace, a persistent-path implementation
+of the same recurrence is used. Very large edit distances still have quadratic
+CPU cost; this implementation uses no approximation or heuristic cutoff.
+
+Validation is performed outside this repository against the kit's oracle:
+practice outputs, small-alphabet differential fuzz, structured mutations, edge
+fixtures, generated workloads, and repeated-call/process determinism.
