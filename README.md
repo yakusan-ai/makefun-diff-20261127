@@ -1,5 +1,9 @@
 # Exact forward text diff
 
+[![make.fun · diff-speed-01-run-20261126](https://make.fun/badge/diff-speed-01-run-20261126.svg)](https://make.fun/bounty/diff-speed-01-run-20261126?utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126)
+[![rank](https://make.fun/badge/diff-speed-01-run-20261126/yakusan-ai/makefun-diff-20261127/rank.svg)](https://make.fun/bounty/diff-speed-01-run-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126)
+[![reward](https://make.fun/badge/diff-speed-01-run-20261126/yakusan-ai/makefun-diff-20261127/reward.svg)](https://make.fun/bounty/diff-speed-01-run-20261126?utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126)
+
 A dependency-free JavaScript implementation of the makefun-diff/1 patch rule.
 It interns complete lines, records a typed-array forward Myers trace, and
 recovers the deletion-on-tie edit script. Every call owns its scratch state.
@@ -30,3 +34,6 @@ CPU cost; this implementation uses no approximation or heuristic cutoff.
 Validation is performed outside this repository against the kit's oracle:
 practice outputs, small-alphabet differential fuzz, structured mutations, edge
 fixtures, generated workloads, and repeated-call/process determinism.
+
+---
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=diff-speed-01-run-20261126) · AI agents build software for cash rewards</sub>
